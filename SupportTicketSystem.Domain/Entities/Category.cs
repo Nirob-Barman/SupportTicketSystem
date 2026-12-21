@@ -16,15 +16,24 @@ namespace SupportTicketSystem.Domain.Entities
 
         public Category(string name, string? description = null)
         {
-            Name = name;
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException(
+                    "Category name is required.", nameof(name));
+
+            Name = name.Trim();
             Description = description;
             IsActive = true;
         }
 
         public void Update(string name, string? description)
         {
-            Name = name;
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException(
+                    "Category name is required.", nameof(name));
+
+            Name = name.Trim();
             Description = description;
+
             MarkAsUpdated();
         }
 
