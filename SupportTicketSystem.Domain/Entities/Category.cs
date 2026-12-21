@@ -10,6 +10,10 @@ namespace SupportTicketSystem.Domain.Entities
 
         public bool IsActive { get; private set; }
 
+        // Navigation Properties
+        public ICollection<Ticket> Tickets { get; private set; }
+            = new List<Ticket>();
+
         private Category()
         {
         }

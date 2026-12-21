@@ -21,6 +21,43 @@ namespace SupportTicketSystem.Domain.Entities
 
         public bool IsActive { get; private set; } = true;
 
+        // Navigation Properties
+
+        // Tickets created by this user (Customer)
+        public ICollection<Ticket> CreatedTickets { get; private set; }
+            = new List<Ticket>();
+
+        // Tickets currently assigned to this user (Support Agent)
+        public ICollection<Ticket> AssignedTickets { get; private set; }
+            = new List<Ticket>();
+
+        // Replies sent by this user
+        public ICollection<TicketReply> TicketReplies { get; private set; }
+            = new List<TicketReply>();
+
+        // Attachments uploaded by this user
+        public ICollection<Attachment> UploadedAttachments { get; private set; }
+            = new List<Attachment>();
+
+        // Assignments where this user is the assigned agent
+        public ICollection<TicketAssignment> AgentAssignments { get; private set; }
+            = new List<TicketAssignment>();
+
+        // Assignments created by this user (Admin or Agent)
+        public ICollection<TicketAssignment> CreatedAssignments { get; private set; }
+            = new List<TicketAssignment>();
+
+        // Notifications received by this user
+        public ICollection<Notification> Notifications { get; private set; }
+            = new List<Notification>();
+
+        // Ratings submitted by this user
+        public ICollection<TicketRating> TicketRatings { get; private set; }
+            = new List<TicketRating>();
+
+        // Ticket history changes made by this user
+        public ICollection<TicketHistory> TicketHistories { get; private set; }
+            = new List<TicketHistory>();
 
 
         private User()

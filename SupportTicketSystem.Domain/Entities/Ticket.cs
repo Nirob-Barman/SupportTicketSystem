@@ -25,6 +25,29 @@ namespace SupportTicketSystem.Domain.Entities
 
         public TicketPriority Priority { get; private set; }
 
+        // Ticket Replies (One-to-Many)
+        public ICollection<TicketReply> Replies { get; private set; }
+            = new List<TicketReply>();
+
+        // Ticket Attachments (One-to-Many)
+        public ICollection<Attachment> Attachments { get; private set; }
+            = new List<Attachment>();
+
+        // Assignment History (One-to-Many)
+        public ICollection<TicketAssignment> Assignments { get; private set; }
+            = new List<TicketAssignment>();
+
+        // Notifications (One-to-Many)
+        public ICollection<Notification> Notifications { get; private set; }
+            = new List<Notification>();
+
+        // Ticket Rating (One-to-One)
+        public TicketRating? Rating { get; private set; }
+
+        // Ticket History (One-to-Many)
+        public ICollection<TicketHistory> Histories { get; private set; }
+            = new List<TicketHistory>();
+
         private Ticket()
         {
         }
