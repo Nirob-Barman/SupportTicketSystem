@@ -1,113 +1,66 @@
-﻿using SupportTicketSystem.Domain.Common;
+namespace SupportTicketSystem.Domain.Entities;
+
+using SupportTicketSystem.Domain.Common;
 using SupportTicketSystem.Domain.Enums;
 
-namespace SupportTicketSystem.Domain.Entities
-{
-    public class User : BaseEntity
-    {
-        public string FirstName { get; private set; } = string.Empty;
+public class User(
+	string firstName, 
+	string lastName, 
+	string handle,
+	string email, 
+	string phone) : BaseEntity {
+	public string FirstName { get; private set; } = NormalizeRequiredString(firstName);
+	public string LastName { get; private set; } = NormalizeRequiredString(lastName);
+	public string Handle { get; private set; } = NormalizeRequiredString(handle);
 
-        public string LastName { get; private set; } = string.Empty;
+	public string Email { get; private set; }  = ValidateEmail(email);
+	public string? Phone { get; private set; } = NormalizeRequiredString(phone);
+	public bool EmailVerified { get; private set; } = false;
+	public bool PhoneVerified { get; private set; } = false;
+	public UserRole Role { get; private set; } = UserRole.Customer;
 
-        public string Email { get; private set; } = string.Empty;
+	private static string ValidateEmail(string email) 
+	{
+		email = NormalizeRequiredString(email);
+		if (email.Length < 8) {
+			throw new ArgumentException(
+			    "Email address must be longer than 8 characters.");
+		}
+		return email;
+	}
 
-        public string PasswordHash { get; private set; } = string.Empty;
+	// NOTE: Don't implement this now, phone number validation should be done in
+	// the application layer with Google's libphonenumber.
+	// private static string ValidatePhone(string phone) {
+	// 	phone = NormalizeRequiredString(phone);
+	//
+	// 	if (phone.StartsWith())
+	//
+	// 	if (phone.Length != 10) {
+	// 		throw new ArgumentException(
+	// 		    "Normalized phone number must be 10 characters and must start
+	// with 1 (eg. 1xxxxxxxxx).");
+	// 	}
+	// 	return phone;
+	// }
 
-        public string? PhoneNumber { get; private set; }
+	public void SetEmailVerificationStatus(bool status) => EmailVerified = status;
 
-        public string? ProfileImageUrl { get; private set; }
+	public void SetPhoneVerificationStatus(bool status) => EmailVerified = status;
 
-        public UserRole Role { get; private set; }
+	public void SetRole(UserRole role) => Role = role;
 
-        public bool IsActive { get; private set; } = true;
-
-        // Navigation Properties
-
-        // Tickets created by this user (Customer)
-        public ICollection<Ticket> CreatedTickets { get; private set; }
-            = new List<Ticket>();
-
-        // Tickets currently assigned to this user (Support Agent)
-        public ICollection<Ticket> AssignedTickets { get; private set; }
-            = new List<Ticket>();
-
-        // Replies sent by this user
-        public ICollection<TicketReply> TicketReplies { get; private set; }
-            = new List<TicketReply>();
-
-        // Attachments uploaded by this user
-        public ICollection<Attachment> UploadedAttachments { get; private set; }
-            = new List<Attachment>();
-
-        // Assignments where this user is the assigned agent
-        public ICollection<TicketAssignment> AgentAssignments { get; private set; }
-            = new List<TicketAssignment>();
-
-        // Assignments created by this user (Admin or Agent)
-        public ICollection<TicketAssignment> CreatedAssignments { get; private set; }
-            = new List<TicketAssignment>();
-
-        // Notifications received by this user
-        public ICollection<Notification> Notifications { get; private set; }
-            = new List<Notification>();
-
-        // Ratings submitted by this user
-        public ICollection<TicketRating> TicketRatings { get; private set; }
-            = new List<TicketRating>();
-
-        // Ticket history changes made by this user
-        public ICollection<TicketHistory> TicketHistories { get; private set; }
-            = new List<TicketHistory>();
-
-
-        private User()
-        {
-        }
-
-        public User(
-            string firstName,
-            string lastName,
-            string email,
-            string passwordHash,
-            UserRole role)
-        {
-            FirstName = firstName;
-            LastName = lastName;
-            Email = email;
-            PasswordHash = passwordHash;
-            Role = role;
-        }
-
-        public void UpdateProfile(
-            string firstName,
-            string lastName,
-            string? phoneNumber,
-            string? profileImageUrl)
-        {
-            FirstName = firstName;
-            LastName = lastName;
-            PhoneNumber = phoneNumber;
-            ProfileImageUrl = profileImageUrl;
-
-            MarkAsUpdated();
-        }
-
-        public void ChangePassword(string passwordHash)
-        {
-            PasswordHash = passwordHash;
-            MarkAsUpdated();
-        }
-
-        public void Deactivate()
-        {
-            IsActive = false;
-            MarkAsUpdated();
-        }
-
-        public void Activate()
-        {
-            IsActive = true;
-            MarkAsUpdated();
-        }
-    }
+	public void UpdateInformation(
+		string firstName, 
+		string lastName,
+		string handle, 
+		string email, 
+		string phone) {
+		FirstName = NormalizeRequiredString(firstName);
+		LastName  = NormalizeRequiredString(lastName);
+		Handle    = NormalizeRequiredString(handle);
+		Email     = ValidateEmail(email);
+		Phone     = NormalizeRequiredString(phone);
+		UpdatedAt = DateTime.Now;
+	}
 }

@@ -1,9 +1,7 @@
-﻿namespace SupportTicketSystem.Domain.Enums
-{
-    public enum NotificationType
-    {
-        TicketAssigned = 1,
-        TicketStatusChanged = 2,
-        NewReply = 3
-    }
+namespace SupportTicketSystem.Domain.Enums;
+
+public enum NotificationType {
+	TicketStatusChanged,
+	AgentReplied,
+	TicketAssigned
 }

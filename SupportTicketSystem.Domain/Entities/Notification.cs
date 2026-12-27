@@ -1,52 +1,24 @@
-﻿using SupportTicketSystem.Domain.Common;
+using SupportTicketSystem.Domain.Common;
 using SupportTicketSystem.Domain.Enums;
 
-namespace SupportTicketSystem.Domain.Entities
-{
-    public class Notification : BaseEntity
-    {
-        public Guid UserId { get; private set; }
+namespace SupportTicketSystem.Domain.Entities;
 
-        public User User { get; private set; } = null!;
+public class Notification(Guid ticketId, Guid userId, string message, NotificationType type) : BaseEntity {	
+	public Guid TicketId { get; private set; } = ticketId;
+	public Guid UserId { get; private set; } = userId;
+	public string Message { get; private set; } = NormalizeRequiredString(message);
+	public NotificationType Type { get; private set; } = type;
+	public bool IsRead { get; private set; } = false;
+	public DateTime? ReadAt { get; private set; }
 
-        public Guid? TicketId { get; private set; }
+	public void MarkAsRead() 
+	{
+		if (IsRead) {
+			throw new InvalidOperationException(
+			    $"Notification was already read at {ReadAt}.");
+		}
 
-        public Ticket? Ticket { get; private set; }
-
-        public NotificationType Type { get; private set; }
-
-        public string Message { get; private set; } = string.Empty;
-
-        public bool IsRead { get; private set; }
-
-        public DateTime? ReadAt { get; private set; }
-
-        private Notification()
-        {
-        }
-
-        public Notification(
-            Guid userId,
-            NotificationType type,
-            string message,
-            Guid? ticketId = null)
-        {
-            UserId = userId;
-            Type = type;
-            Message = message;
-            TicketId = ticketId;
-            IsRead = false;
-        }
-
-        public void MarkAsRead()
-        {
-            if (IsRead)
-                return;
-
-            IsRead = true;
-            ReadAt = DateTime.UtcNow;
-
-            MarkAsUpdated();
-        }
-    }
+		IsRead = true;
+		ReadAt = DateTime.UtcNow;
+	}
 }

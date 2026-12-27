@@ -2,21 +2,18 @@
 {
     public abstract class BaseEntity
     {
-        public Guid Id { get; protected set; }
+        public Guid Id { get; private set; }
 
-        public DateTime CreatedAt { get; protected set; }
+        public DateTime CreatedAt { get; private set; }
 
         public DateTime? UpdatedAt { get; protected set; }
-
-        protected BaseEntity()
+        
+        public static string NormalizeRequiredString(string value)
         {
-            Id = Guid.NewGuid();
-            CreatedAt = DateTime.UtcNow;
+            ArgumentException.ThrowIfNullOrWhiteSpace(value);
+            return value.Trim();
         }
 
-        public void MarkAsUpdated()
-        {
-            UpdatedAt = DateTime.UtcNow;
-        }
+        public virtual string DescribeRecord() => $"BaseEntity: {Id}\nCreatedAt: {CreatedAt}\nUpdatedAt: {UpdatedAt}";
     }
 }
