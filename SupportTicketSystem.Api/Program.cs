@@ -5,6 +5,7 @@ using Microsoft.IdentityModel.Tokens;
 using SupportTicketSystem.Api.Configurations;
 using SupportTicketSystem.Api.Data;
 using SupportTicketSystem.Application;
+using SupportTicketSystem.Domain.Constants;
 using SupportTicketSystem.Infrastructure;
 using SupportTicketSystem.Infrastructure.Auth;
 using SupportTicketSystem.Infrastructure.Persistence;
@@ -78,6 +79,15 @@ builder.Services
         };
     });
 
+builder.Services.AddAuthorization(options =>
+{
+    // One policy per permission: "the token has a permission claim with this value".
+    foreach (var permission in PermissionNames.All)
+    {
+        options.AddPolicy(permission, policy => policy.RequireClaim(PermissionNames.ClaimType, permission));
+    }
+});
+
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
@@ -106,6 +116,7 @@ await SuperAdminSeeder.SeedAsync(
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

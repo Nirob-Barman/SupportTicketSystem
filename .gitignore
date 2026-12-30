@@ -36,4 +36,6 @@ Thumbs.db
 # Environment and secrets
 .env
 .env.*
-appsettings.Development.json
+appsettings.json
+appsettings.*.json
+secrets.json

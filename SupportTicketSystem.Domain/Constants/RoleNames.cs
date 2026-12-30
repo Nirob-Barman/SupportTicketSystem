@@ -18,6 +18,7 @@
 
         public const string UsersRead = "users.read";
         public const string UsersDelete = "users.delete";
+
         public const string RolesManage = "roles.manage";
 
         // Every permission the API checks. Program.cs registers one rule per entry.
