@@ -14,13 +14,25 @@ namespace SupportTicketSystem.Infrastructure.Repositories
         {
             _context = context;
         }
-        
-        public User AddUser(User user)
-        {
-            _context.Users.Add(user);
-            _context.SaveChanges();
 
-            return user;
+        public void CreateUserWithAccount(User user, Account account)
+        {
+            using var transaction = _context.Database.BeginTransaction();
+
+            try
+            {
+                _context.Users.Add(user);
+                _context.Accounts.Add(account);
+
+                _context.SaveChanges();
+
+                transaction.Commit();
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
         }
 
         public User UpdateUser(User user)
@@ -59,6 +71,11 @@ namespace SupportTicketSystem.Infrastructure.Repositories
             return _context.Users.ToList();
         }
 
+        public bool EmailExists(string email)
+        {
+            return _context.Users.Any(u => u.Email == email);
+        }
+
         public User? GetUserByEmail(string email)
         {
             var userQueryable = _context.Users                
@@ -76,6 +93,13 @@ namespace SupportTicketSystem.Infrastructure.Repositories
                 .SingleOrDefault(a =>
                     a.Provider == AccountProvider.Email &&
                     a.ProviderAccountId == email);
+        }
+
+        public bool EmailAccountExists(string email)
+        {
+            return _context.Accounts.Any(a =>
+                a.Provider == AccountProvider.Email &&
+                a.ProviderAccountId == email);
         }
     }
 }

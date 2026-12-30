@@ -19,6 +19,20 @@ namespace SupportTicketSystem.Api.Controllers
             _authService = authService;
         }
 
+        [HttpPost("register")]
+        [AllowAnonymous]
+        public IActionResult Register([FromBody] RegisterDto registerDto)
+        {
+            var user = _authService.Register(registerDto);
+
+            if (user is null)
+            {
+                return Conflict("Email is already registered.");
+            }
+
+            return Ok(user);
+        }
+
         [HttpPost("login")]
         [AllowAnonymous]
         public IActionResult Login([FromBody] LoginDto loginDto)
