@@ -32,5 +32,21 @@ namespace SupportTicketSystem.Application.Mappings
                 Username = user.Username
             };
         }
+
+        public static TicketDto ToDto(this Ticket ticket)
+        {
+            return new TicketDto
+            {
+                Id = ticket.Id,
+                UserId = ticket.UserId,
+                Title = ticket.Title,
+                Description = ticket.Description ?? string.Empty,
+                Category = ticket.Category,
+                Status = ticket.Status.ToString(),
+                Priority = ticket.Priority.ToString(),
+                AssignedAgentId = ticket.AssignedAgentId,
+                CreatedAt = ticket.CreatedAt
+            };
+        }
     }
 }

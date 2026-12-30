@@ -21,8 +21,10 @@
 
         public const string RolesManage = "roles.manage";
 
+        public const string TicketsCreate = "tickets.create";
+
         // Every permission the API checks. Program.cs registers one rule per entry.
-        public static readonly string[] All = { UsersRead, UsersDelete, RolesManage };
+        public static readonly string[] All = { UsersRead, UsersDelete, RolesManage, TicketsCreate };
     }
 
 }

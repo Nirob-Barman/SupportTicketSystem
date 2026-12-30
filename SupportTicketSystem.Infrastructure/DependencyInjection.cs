@@ -25,6 +25,7 @@ public static class DependencyInjection
         //services.Configure<JwtSettings>(configuration.GetSection("JwtSettings"));
 
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<ITicketRepository, TicketRepository>();
 
         services.AddScoped<ITokenService, JwtTokenService>();
         services.AddScoped<IPasswordHasher, PasswordHasher>();
