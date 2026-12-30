@@ -1,7 +1,8 @@
 namespace SupportTicketSystem.Domain.Enums;
 
 public enum UserRole {
-	Admin,
+    SuperAdmin,
+    Admin,
 	Customer,
 	SupportAgent
 }

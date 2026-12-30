@@ -4,17 +4,17 @@ using SupportTicketSystem.Domain.Common;
 using SupportTicketSystem.Domain.Enums;
 
 public class User(
-	string firstName, 
-	string lastName, 
+	string firstName,
+	string lastName,
 	string handle,
-	string email, 
+	string email,
 	string phone) : BaseEntity {
 	public string FirstName { get; private set; } = NormalizeRequiredString(firstName);
 	public string LastName { get; private set; } = NormalizeRequiredString(lastName);
 	public string Handle { get; private set; } = NormalizeRequiredString(handle);
 
-	public string Email { get; private set; }  = ValidateEmail(email);
-	public string? Phone { get; private set; } = NormalizeRequiredString(phone);
+	public string Email { get; private set; }  = ValidateEmail(email);    
+    public string? Phone { get; private set; } = NormalizeRequiredString(phone);
 	public bool EmailVerified { get; private set; } = false;
 	public bool PhoneVerified { get; private set; } = false;
 	public UserRole Role { get; private set; } = UserRole.Customer;
