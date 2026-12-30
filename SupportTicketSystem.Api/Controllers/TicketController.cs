@@ -29,5 +29,15 @@ namespace SupportTicketSystem.Api.Controllers
 
             return CreatedAtAction(nameof(CreateTicket), new { id = ticket.Id }, ticket);
         }
+
+        [HttpGet]
+        public IActionResult GetMyTickets()
+        {
+            var userId = User.GetUserId();
+
+            var tickets = _ticketService.GetMyTickets(userId);
+
+            return Ok(tickets);
+        }
     }
 }

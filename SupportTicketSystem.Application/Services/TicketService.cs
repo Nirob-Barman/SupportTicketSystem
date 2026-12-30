@@ -32,4 +32,11 @@ public class TicketService : ITicketService
 
         return createdTicket.ToDto();
     }
+
+    public List<TicketDto> GetMyTickets(Guid userId)
+    {
+        var tickets = _ticketRepository.GetTicketsByUserId(userId);
+
+        return tickets.Select(t => t.ToDto()).ToList();
+    }
 }

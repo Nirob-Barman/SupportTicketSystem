@@ -27,4 +27,13 @@ public class TicketRepository : ITicketRepository
         return _context.Tickets
             .SingleOrDefault(t => t.Id == id);
     }
+
+    public List<Ticket> GetTicketsByUserId(Guid userId)
+    {
+        return _context.Tickets
+            .AsNoTracking()
+            .Where(t => t.UserId == userId)
+            .OrderByDescending(t => t.CreatedAt)
+            .ToList();
+    }
 }
